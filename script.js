@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const groups=[...document.querySelectorAll('.project-group')];
  const buttons=[...document.querySelectorAll('[data-filter]')];
- const count=document.querySelector('.work-count');
- function filter(key){groups.forEach(g=>{g.hidden=key!=='all'&&g.dataset.category!==key;if(g.hidden)g.querySelectorAll('video').forEach(v=>v.pause())});if(count)count.textContent=groups.filter(g=>!g.hidden).reduce((n,g)=>n+g.querySelectorAll('figure').length,0)}
+
+ function filter(key){groups.forEach(g=>{g.hidden=key!=='all'&&g.dataset.category!==key;if(g.hidden)g.querySelectorAll('video').forEach(v=>v.pause())});}
  buttons.forEach(b=>{b.setAttribute('aria-pressed',String(b.classList.contains('active')));b.addEventListener('click',()=>{buttons.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});filter(b.dataset.filter)})});
  const videos=[...document.querySelectorAll('video')];videos.forEach(v=>v.addEventListener('play',()=>videos.forEach(x=>{if(x!==v)x.pause()})));
 });
